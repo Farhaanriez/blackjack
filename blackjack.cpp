@@ -93,28 +93,21 @@ int handValue(const vector<Card>& hand) {
 }
 
 void printHand(const vector<Card>& hand) {
-    // baris atas
     for (size_t i = 0; i < hand.size(); ++i) cout << "┌─────────┐ ";
     cout << '\n';
-    // rank kiri
     for (const auto& c : hand) cout << "│" << setw(2) << left << c.rank << "       │ ";
     cout << '\n';
-    // spasi
     for (size_t i = 0; i < hand.size(); ++i) cout << "│         │ ";
     cout << '\n';
-    // suit tengah dengan warna
     for (const auto& c : hand) {
         string suitColor = (c.suit == "♥" || c.suit == "♦") ? RED : BLACK;
         cout << "│    " << suitColor << c.suit << RESET << "    │ ";
     }
     cout << '\n';
-    // spasi
     for (size_t i = 0; i < hand.size(); ++i) cout << "│         │ ";
     cout << '\n';
-    // rank kanan
     for (const auto& c : hand) cout << "│       " << setw(2) << right << c.rank << "│ ";
     cout << '\n';
-    // baris bawah
     for (size_t i = 0; i < hand.size(); ++i) cout << "└─────────┘ ";
     cout << "\n\n";
 
